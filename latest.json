@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
-  "url": "https://github.com/joyfulsimon/polacc-releases/releases/latest",
-  "notes": "Update checker, scrolling fixes"
+  "version": "1.2",
+  "url": "https://github.com/joyfulsimon/polacc-releases/releases/tag/v1.2",
+  "notes": "Key Finder: Range option removed (tempo is always automatic)"
 }
