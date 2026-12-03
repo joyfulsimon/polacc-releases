@@ -1,7 +1,7 @@
 {
   "version": "1.4",
-  "url": "https://github.com/joyfulsimon/polacc-releases/releases/tag/v1.3",
-  "installer": "https://github.com/joyfulsimon/polacc-releases/releases/download/v1.3/Polacc.Plugins.Installer.v1.3.exe",
-  "sha256": "78950e72cf205a65e7e2c1c1b8c8e82d6178140ba6fae3dbc01aa0f8afe8c13d",
-  "notes": "TEST: reinstalls v1.3 to try the automatic update"
+  "url": "https://github.com/joyfulsimon/polacc-releases/releases/tag/v1.4",
+  "installer": "https://github.com/joyfulsimon/polacc-releases/releases/download/v1.4/Polacc.Plugins.Installer.v1.4.exe",
+  "sha256": "e49ad74011a44c266f1dbdc3e5c0664f6f2718029c2e54faac17254c12616b6a",
+  "notes": "Installer: 'Close your DAW' step can be cancelled"
 }
