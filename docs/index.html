@@ -209,9 +209,9 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
     <div class="mock corners rv" style="--d:.15s" aria-hidden="true">
       <div class="bar"><span class="pill" id="upill"><i></i><b>UPDATE AVAILABLE&nbsp; v1.7</b></span><span class="credit">v1.6<br>Created by Yung Polacc</span></div>
       <ol class="flow" id="uflow">
-        <li><b>Download</b><span>from the official release</span></li>
-        <li><b>Check</b><span>file matches exactly</span></li>
-        <li><b>Install</b><span>after your DAW closes</span></li>
+        <li><b>Click update</b><span>in any Polacc plugin</span></li>
+        <li><b>It downloads</b><span>and checks the file</span></li>
+        <li><b>Close your DAW</b><span>it installs itself</span></li>
       </ol>
     </div>
   </div>
@@ -382,10 +382,10 @@ footer nav a{color:var(--dim);text-decoration:none;font-size:14px;padding:8px 0}
     const wait = ms => new Promise(r => setTimeout(r, ms));
     (async function loop(){
       for (;;) {
-        light(-1); fill.style.width = '0'; label.innerHTML = 'UPDATE AVAILABLE&nbsp; v1.7'; await wait(2200);
-        light(0);
+        light(0); fill.style.width = '0'; label.innerHTML = 'UPDATE AVAILABLE&nbsp; v1.7'; await wait(2200);
+        light(1);
         for (let v = 0; v <= 100; v += 2) { fill.style.width = v + '%'; label.innerHTML = 'DOWNLOADING UPDATE&nbsp; ' + v + '%'; await wait(55); }
-        light(1); await wait(1300);
+        await wait(900);
         light(2); fill.style.width = '0'; label.textContent = 'CLOSE YOUR DAW TO FINISH UPDATING'; await wait(2800);
       }
     })();
