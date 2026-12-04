@@ -67,7 +67,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 </div></nav>
 
 <style>
-.hero{text-align:center;padding-bottom:0;position:relative;overflow:hidden}
+.hero{text-align:center;padding-bottom:clamp(36px,5vw,64px);position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hero h1{font-size:clamp(40px,7vw,76px);max-width:15ch;margin:0 auto;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .hero .lede{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}.hero .cta{animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) both}.hero .meta{animation:rise .9s .4s both}
@@ -185,16 +185,19 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 <style>
 .upd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .upd p{color:var(--dim);margin-top:14px;max-width:52ch}
-.mock{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:28px;display:grid;gap:18px}
-.badge{justify-self:end;display:flex;align-items:center;gap:22px}
-.pill{font:700 12px "Chakra Petch",sans-serif;letter-spacing:.08em;color:var(--cyan);border:1px solid rgba(46,242,255,.7);background:rgba(46,242,255,.12);padding:6px 12px;white-space:nowrap}
-.pill.dlg{position:relative;overflow:hidden}.pill.dlg i{position:absolute;inset:0;width:62%;background:rgba(46,242,255,.22)}
-.pill.dlg b{position:relative;font-weight:700}
-.credit{text-align:right;font:500 11px "Chakra Petch",sans-serif;color:var(--faint);line-height:1.3}
-.flow{display:grid;gap:10px;font:500 14px "JetBrains Mono",monospace;color:var(--dim)}
-.flow div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--grid);padding-top:10px}
-.flow b{color:var(--ink);font-weight:500}
-@media(max-width:820px){.upd{grid-template-columns:minmax(0,1fr)}.badge{justify-self:stretch;justify-content:space-between}}
+.mock{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.bar{display:flex;justify-content:flex-end;align-items:center;gap:20px;min-height:76px;padding:16px 18px;background:#06070b;border:1px solid var(--grid);border-radius:8px}
+.pill{position:relative;overflow:hidden;font:700 12px "Chakra Petch",sans-serif;letter-spacing:.08em;color:var(--cyan);border:1px solid rgba(46,242,255,.7);background:rgba(46,242,255,.12);padding:7px 14px;white-space:nowrap}
+.pill i{position:absolute;inset:0;width:0;background:rgba(46,242,255,.24)}
+.pill b{position:relative;font-weight:700}
+.credit{text-align:right;font:500 11px "Chakra Petch",sans-serif;color:var(--faint);line-height:1.3;white-space:nowrap}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.flow li{border-top:2px solid var(--edge);padding-top:12px;transition:border-color .4s}
+.flow b{display:block;font:600 16px "Chakra Petch",sans-serif;color:var(--dim);transition:color .4s}
+.flow span{display:block;margin-top:4px;color:var(--faint);font-size:14px;line-height:1.4}
+.flow li.on{border-color:var(--cyan)}.flow li.on b{color:var(--ink)}
+@media(max-width:820px){.upd{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.bar{flex-direction:column;align-items:stretch;gap:10px}.pill{text-align:center;font-size:11px;letter-spacing:.04em;padding:8px 10px}.credit{align-self:flex-end}.flow{grid-template-columns:minmax(0,1fr)}.flow li{display:flex;gap:10px;align-items:baseline}.flow span{margin:0}}
 </style>
 <section class="band" id="updates">
   <div class="wrap upd">
@@ -204,13 +207,12 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
       <p>Windows asks once for permission. If your DAW is open, the installer waits for you to close it, then finishes by itself. Changed your mind? Press Cancel and nothing changes.</p>
     </div>
     <div class="mock corners rv" style="--d:.15s" aria-hidden="true">
-      <div class="badge"><span class="pill">UPDATE AVAILABLE&nbsp; v1.7</span><span class="credit">v1.6<br>Created by Yung Polacc</span></div>
-      <div class="badge"><span class="pill dlg"><i></i><b>DOWNLOADING UPDATE&nbsp; 62%</b></span><span class="credit">v1.6<br>Created by Yung Polacc</span></div>
-      <div class="flow">
-        <div><span>Download</span><b>from the official release</b></div>
-        <div><span>Check</span><b>file matches exactly</b></div>
-        <div><span>Install</span><b>after your DAW closes</b></div>
-      </div>
+      <div class="bar"><span class="pill" id="upill"><i></i><b>UPDATE AVAILABLE&nbsp; v1.7</b></span><span class="credit">v1.6<br>Created by Yung Polacc</span></div>
+      <ol class="flow" id="uflow">
+        <li><b>Download</b><span>from the official release</span></li>
+        <li><b>Check</b><span>file matches exactly</span></li>
+        <li><b>Install</b><span>after your DAW closes</span></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -374,12 +376,20 @@ footer nav a{color:var(--dim);text-decoration:none;font-size:14px;padding:8px 0}
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:0.12, rootMargin:'0px 0px -40px 0px'}) : null;
   document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
-  // the update mock's progress bar counts up, like the real button
-  const bar = document.querySelector('.pill.dlg i'), pct = document.querySelector('.pill.dlg b');
-  if (bar && pct && !calm) {
-    let v = 0;
-    const tick = () => { v = v >= 100 ? 0 : v + 2; bar.style.width = v + '%'; pct.innerHTML = 'DOWNLOADING UPDATE&nbsp; ' + v + '%'; setTimeout(tick, v >= 100 ? 1400 : 70); };
-    tick();
+  // the update box plays the real sequence: notice, download, check, then wait for the DAW
+  const pill = document.getElementById('upill'), fill = pill.querySelector('i'), label = pill.querySelector('b'), steps = [...document.querySelectorAll('#uflow li')];
+  const light = n => steps.forEach((li,k) => li.classList.toggle('on', k === n));
+  if (!calm) {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    (async function loop(){
+      for (;;) {
+        light(-1); fill.style.width = '0'; label.innerHTML = 'UPDATE AVAILABLE&nbsp; v1.7'; await wait(2200);
+        light(0);
+        for (let v = 0; v <= 100; v += 2) { fill.style.width = v + '%'; label.innerHTML = 'DOWNLOADING UPDATE&nbsp; ' + v + '%'; await wait(55); }
+        light(1); await wait(1300);
+        light(2); fill.style.width = '0'; label.textContent = 'CLOSE YOUR DAW TO FINISH UPDATING'; await wait(2800);
+      }
+    })();
   }
 
   // Download links follow the same latest.json the plugins read, so the site is always on the newest version
