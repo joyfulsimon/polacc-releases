@@ -32,10 +32,10 @@ h2{font-size:clamp(30px,4vw,44px)}p{margin:0}a{color:inherit}
 .btn.ghost{border-color:var(--edge);background:var(--bg)}.btn.ghost:hover{border-color:var(--dim);box-shadow:none}
 .corners{position:relative}.corners::before,.corners::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--acc);pointer-events:none}
 .corners::before{top:-6px;left:-6px;border-right:0;border-bottom:0}.corners::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
-/* background lights: small blue glows that flash on and off at random spots, like stage lights */
+/* background lights: a few big, soft blue glows that slowly fade in, drift down and fade out, like a slow waterfall of colour */
 .lights{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.lights i{position:absolute;border-radius:50%;opacity:0;background:radial-gradient(closest-side,var(--l),transparent);animation:flash var(--t) ease-in-out var(--w) infinite}
-@keyframes flash{0%,100%{opacity:0;transform:scale(.6)}10%{opacity:var(--o);transform:scale(1)}30%{opacity:0;transform:scale(1.15)}}
+.lights i{position:absolute;border-radius:50%;opacity:0;background:radial-gradient(closest-side,var(--l),transparent);filter:blur(20px);will-change:transform,opacity;animation:fall var(--t) ease-in-out var(--w) infinite}
+@keyframes fall{0%{opacity:0;transform:translateY(-14vh) scale(.92)}50%{opacity:var(--o)}100%{opacity:0;transform:translateY(16vh) scale(1.08)}}
 /* scroll reveal: only hidden when the script is there to reveal it */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
@@ -361,11 +361,11 @@ footer nav a{color:var(--dim);text-decoration:none;font-size:14px;padding:8px 0}
   stack.addEventListener('mouseleave', play);
   turn(0); play();
 
-  // scatter the background lights: each flashes on its own rhythm, so the pattern never repeats exactly
+  // a few big lights, each on its own slow cycle and staggered, so there's always a gentle glow somewhere
   const lights = document.getElementById('lights'), cols = ['#2ef2ff','#2f7bff','#4a5cff','#00b8ff'];
-  if (!calm) lights.innerHTML = Array.from({length: 18}, () => {
-    const size = 14 + Math.random() * 26, r = n => (Math.random() * n).toFixed(2);
-    return `<i style="width:${size}vmin;height:${size}vmin;left:${r(100)}vw;top:${r(100)}vh;--l:${cols[Math.floor(Math.random()*cols.length)]};--o:${(0.22 + Math.random()*0.28).toFixed(2)};--t:${(3.5 + Math.random()*5).toFixed(2)}s;--w:-${r(8)}s"></i>`;
+  if (!calm) lights.innerHTML = Array.from({length: 6}, (_, k) => {
+    const size = 55 + Math.random() * 35, r = n => (Math.random() * n).toFixed(2), t = 18 + Math.random() * 10;
+    return `<i style="width:${size}vmin;height:${size}vmin;left:${(k % 3) * 33 - 15 + Math.random() * 20}vw;top:${r(70) - 10}vh;--l:${cols[k % cols.length]};--o:${(0.14 + Math.random()*0.1).toFixed(2)};--t:${t.toFixed(1)}s;--w:-${(k * t / 6).toFixed(1)}s"></i>`;
   }).join('');
 
   // fade things up as they scroll into view, staggering items in a row
