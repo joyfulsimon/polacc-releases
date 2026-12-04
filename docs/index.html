@@ -107,7 +107,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
       <a class="btn dl" href="https://github.com/joyfulsimon/polacc-releases/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
       <a class="btn ghost" href="#plugins">See the plugins</a>
     </div>
-    <p class="meta"><span>Free</span> · <span>Windows 64-bit</span> · <span>VST3</span> · <span class="ver">v1.6</span> · <span>5.4 MB</span></p>
+    <p class="meta"><span>Free</span> · <span>Windows 64-bit</span> · <span>VST3</span> · <span class="ver">v1.6</span><span id="size"> · 5.4 MB</span></p>
     <div class="stack" id="stack" aria-label="Plugin windows">
       <div class="halo"></div>
     </div>
@@ -206,7 +206,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
       <p>When a new version is out, your plugins let you know. Click <b style="color:var(--cyan)">Update available</b>, close your DAW, and you're on the latest version.</p>
     </div>
     <div class="mock corners rv" style="--d:.15s" aria-hidden="true">
-      <div class="bar"><span class="pill" id="upill"><i></i><b>UPDATE AVAILABLE&nbsp; v1.7</b></span><span class="credit">v1.6<br>Created by Yung Polacc</span></div>
+      <div class="bar"><span class="pill" id="upill"><i></i><b>UPDATE AVAILABLE&nbsp; v1.7</b></span><span class="credit"><span class="ver">v1.6</span><br>Created by Yung Polacc</span></div>
       <ol class="flow" id="uflow">
         <li><b>Click update</b><span>in any Polacc plugin</span></li>
         <li><b>It downloads</b><span>and checks the file</span></li>
@@ -376,12 +376,13 @@ footer nav a{color:var(--dim);text-decoration:none;font-size:14px;padding:8px 0}
 
   // the update box plays the real sequence: notice, download, check, then wait for the DAW
   const pill = document.getElementById('upill'), fill = pill.querySelector('i'), label = pill.querySelector('b'), steps = [...document.querySelectorAll('#uflow li')];
+  let nextVer = '1.7';   // the demo shows an update to the version after the current one
   const light = n => steps.forEach((li,k) => li.classList.toggle('on', k === n));
   if (!calm) {
     const wait = ms => new Promise(r => setTimeout(r, ms));
     (async function loop(){
       for (;;) {
-        light(0); fill.style.width = '0'; label.innerHTML = 'UPDATE AVAILABLE&nbsp; v1.7'; await wait(2200);
+        light(0); fill.style.width = '0'; label.innerHTML = 'UPDATE AVAILABLE&nbsp; v' + nextVer; await wait(2200);
         light(1);
         for (let v = 0; v <= 100; v += 2) { fill.style.width = v + '%'; label.innerHTML = 'DOWNLOADING UPDATE&nbsp; ' + v + '%'; await wait(55); }
         await wait(900);
@@ -399,6 +400,9 @@ footer nav a{color:var(--dim);text-decoration:none;font-size:14px;padding:8px 0}
       if (inst.startsWith('https://github.com/joyfulsimon/polacc-releases/releases/download/'))
         document.querySelectorAll('a.dl').forEach(a => a.href = inst);
       document.querySelectorAll('.ver').forEach(s => s.textContent = 'v' + j.version);
+      const parts = String(j.version).split('.').map(Number); parts[parts.length - 1] += 1; nextVer = parts.join('.');
+      const mb = parseFloat(j.size_mb);
+      document.getElementById('size').textContent = mb > 0 ? ' · ' + mb.toFixed(1) + ' MB' : '';
     })
     .catch(() => {});
 }

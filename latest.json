@@ -3,5 +3,6 @@
   "url": "https://github.com/joyfulsimon/polacc-releases/releases/tag/v1.6",
   "installer": "https://github.com/joyfulsimon/polacc-releases/releases/download/v1.6/Polacc.Plugins.Installer.v1.6.exe",
   "sha256": "ffa1c65ea78f76f980e9344016d445a4a0d9b4bf8b632210a169793f5b4b7230",
+  "size_mb": "5.4",
   "notes": "Installer: no Back button on the 'Close your DAW' screen"
 }
