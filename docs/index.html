@@ -32,25 +32,20 @@ h2{font-size:clamp(30px,4vw,44px)}p{margin:0}a{color:inherit}
 .btn.ghost{border-color:var(--edge);background:var(--bg)}.btn.ghost:hover{border-color:var(--dim);box-shadow:none}
 .corners{position:relative}.corners::before,.corners::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--acc);pointer-events:none}
 .corners::before{top:-6px;left:-6px;border-right:0;border-bottom:0}.corners::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
-/* live background: soft blue lights drifting behind the whole page */
-.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(100px);opacity:.32;will-change:transform}
-.aurora i:nth-child(1){background:#1f5bff;left:-18vmax;top:-22vmax;animation:drift1 26s ease-in-out infinite alternate}
-.aurora i:nth-child(2){background:#00b8ff;right:-22vmax;top:18vh;opacity:.22;animation:drift2 32s ease-in-out infinite alternate}
-.aurora i:nth-child(3){background:#4a3cff;left:15vw;bottom:-30vmax;opacity:.26;animation:drift3 38s ease-in-out infinite alternate}
-@keyframes drift1{to{transform:translate(38vw,30vh) scale(1.15)}}
-@keyframes drift2{to{transform:translate(-42vw,-12vh) scale(.85)}}
-@keyframes drift3{to{transform:translate(22vw,-38vh) scale(1.2)}}
+/* background lights: small blue glows that flash on and off at random spots, like stage lights */
+.lights{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.lights i{position:absolute;border-radius:50%;opacity:0;background:radial-gradient(closest-side,var(--l),transparent);animation:flash var(--t) ease-in-out var(--w) infinite}
+@keyframes flash{0%,100%{opacity:0;transform:scale(.6)}10%{opacity:var(--o);transform:scale(1)}30%{opacity:0;transform:scale(1.15)}}
 /* scroll reveal: only hidden when the script is there to reveal it */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(46,242,255,0)}50%{box-shadow:0 0 26px rgba(46,242,255,.45)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.lights{display:none}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="lights" id="lights" aria-hidden="true"></div>
 
 <style>
 nav{position:sticky;top:0;z-index:10;background:rgba(7,8,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge)}
@@ -73,6 +68,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 
 <style>
 .hero{text-align:center;padding-bottom:0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hero h1{font-size:clamp(40px,7vw,76px);max-width:15ch;margin:0 auto;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .hero .lede{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}.hero .cta{animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) both}.hero .meta{animation:rise .9s .4s both}
 .hero .cta .dl{animation:pulse 3.2s 1.5s ease-in-out infinite}
@@ -364,6 +360,13 @@ footer nav a{color:var(--dim);text-decoration:none;font-size:14px;padding:8px 0}
   stack.addEventListener('mouseenter', () => clearInterval(timer));
   stack.addEventListener('mouseleave', play);
   turn(0); play();
+
+  // scatter the background lights: each flashes on its own rhythm, so the pattern never repeats exactly
+  const lights = document.getElementById('lights'), cols = ['#2ef2ff','#2f7bff','#4a5cff','#00b8ff'];
+  if (!calm) lights.innerHTML = Array.from({length: 18}, () => {
+    const size = 14 + Math.random() * 26, r = n => (Math.random() * n).toFixed(2);
+    return `<i style="width:${size}vmin;height:${size}vmin;left:${r(100)}vw;top:${r(100)}vh;--l:${cols[Math.floor(Math.random()*cols.length)]};--o:${(0.22 + Math.random()*0.28).toFixed(2)};--t:${(3.5 + Math.random()*5).toFixed(2)}s;--w:-${r(8)}s"></i>`;
+  }).join('');
 
   // fade things up as they scroll into view, staggering items in a row
   [...document.querySelectorAll('.rail button')].forEach((b,i) => { b.classList.add('rv'); b.style.setProperty('--d', (i*0.06)+'s'); });
