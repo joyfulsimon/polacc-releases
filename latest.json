@@ -1,8 +1,8 @@
 {
-  "version": "1.72",
-  "url": "https://github.com/joyfulsimon/polacc-releases/releases/tag/v1.72",
-  "installer": "https://github.com/joyfulsimon/polacc-releases/releases/download/v1.72/Polacc.Plugins.Installer.v1.72.exe",
-  "sha256": "0cce26d77ad59342794af7342165405f06147c0ab26fbd1e083c8882e15236f4",
+  "version": "1.73",
+  "url": "https://github.com/joyfulsimon/polacc-releases/releases/tag/v1.73",
+  "installer": "https://github.com/joyfulsimon/polacc-releases/releases/download/v1.73/Polacc.Plugins.Installer.v1.73.exe",
+  "sha256": "1d9da2a3258366f34d366660c641b6b7acf4bb29d4b0df011e31d6266b5811c5",
   "size_mb": "5.4",
-  "notes": "Polacc Tune: fixes a click at the start of some words in exports"
+  "notes": "Polacc EQ: seamless curve switching and a new Listen (headphone) button"
 }
