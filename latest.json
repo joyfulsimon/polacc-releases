@@ -1,8 +1,8 @@
 {
-  "version": "1.7",
-  "url": "https://github.com/joyfulsimon/polacc-releases/releases/tag/v1.7",
-  "installer": "https://github.com/joyfulsimon/polacc-releases/releases/download/v1.7/Polacc.Plugins.Installer.v1.7.exe",
-  "sha256": "63a10796c8403be5a97198d65bbf25952af1263dfca5807130961ac7700c7063",
+  "version": "1.71",
+  "url": "https://github.com/joyfulsimon/polacc-releases/releases/tag/v1.71",
+  "installer": "https://github.com/joyfulsimon/polacc-releases/releases/download/v1.71/Polacc.Plugins.Installer.v1.71.exe",
+  "sha256": "54de25b2fa3496c16f0e562950f5940c1ce1960e11e55c4d880d792035f283e9",
   "size_mb": "5.4",
-  "notes": "Fixes cut-off word endings and pops in exports"
+  "notes": "Polacc Tune: fixes pops that only appeared in full-song exports"
 }
