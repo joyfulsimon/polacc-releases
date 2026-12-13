@@ -1,8 +1,8 @@
 {
-  "version": "1.73",
-  "url": "https://github.com/joyfulsimon/polacc-releases/releases/tag/v1.73",
-  "installer": "https://github.com/joyfulsimon/polacc-releases/releases/download/v1.73/Polacc.Plugins.Installer.v1.73.exe",
-  "sha256": "1d9da2a3258366f34d366660c641b6b7acf4bb29d4b0df011e31d6266b5811c5",
-  "size_mb": "5.4",
-  "notes": "Polacc EQ: seamless curve switching and a new Listen (headphone) button"
+  "version": "1.74",
+  "url": "https://github.com/joyfulsimon/polacc-releases/releases/tag/v1.74",
+  "installer": "https://github.com/joyfulsimon/polacc-releases/releases/download/v1.74/Polacc.Plugins.Installer.v1.74.exe",
+  "sha256": "0f6f51c1f5ff8d4bdbf0f16db12180bfdf20564d0e30c7ea0430c0a3fe8edbab",
+  "size_mb": "5.2",
+  "notes": "Smoother setting changes across the suite, graphs that match the sound, layout fixes"
 }
