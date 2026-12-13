@@ -481,11 +481,17 @@ summary::after{content:"+";color:var(--cyan);font-size:24px;line-height:1;transi
 details[open] summary::after{transform:rotate(45deg)}
 summary:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 details p{color:var(--dim);padding:0 0 20px;max-width:68ch}
+.bundle{list-style:none;margin:-8px 0 0;padding:0 0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;max-width:860px}
+.bundle li{display:grid;grid-template-columns:28px auto;column-gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.bundle img{grid-row:span 2;border-radius:7px}
+.bundle b{font:600 15px "Chakra Petch",sans-serif;color:var(--c)}
+.bundle span{color:var(--dim);font-size:14px}
+@media(max-width:640px){.bundle{grid-template-columns:1fr}}
 </style>
 <section class="band grid-bg" id="faq">
   <div class="wrap">
     <h2 class="rv" style="margin-bottom:18px">Questions</h2>
-    <details class="rv"><summary>What's in the free plugin bundle?</summary><p>Eight mixing plugins: Polacc EQ (parametric EQ with an analyser), Polacc Tune (auto-tune / pitch correction), Polacc Compressor (eight compressor styles, including one made for vocals), Polacc Saturator (multiband saturation and distortion), Polacc Reverb (twelve reverb types), Polacc De-Esser (tames harsh S sounds), Polacc Noise Gate (removes noise between phrases) and Polacc Key Finder (finds the key and BPM of a track).</p></details>
+    <details class="rv"><summary>What's in the free plugin bundle?</summary><p>Eight mixing plugins:</p><ul class="bundle"><li style="--c:#2ef2ff"><img src="assets/icons/eq.png" alt="" width="28" height="28"><b>Polacc EQ</b><span>Parametric EQ with an analyser</span></li><li style="--c:#ff3df2"><img src="assets/icons/tune.png" alt="" width="28" height="28"><b>Polacc Tune</b><span>Auto-tune / pitch correction</span></li><li style="--c:#ff9f1c"><img src="assets/icons/comp.png" alt="" width="28" height="28"><b>Polacc Compressor</b><span>Eight compressor styles, including one made for vocals</span></li><li style="--c:#ff2e4d"><img src="assets/icons/sat.png" alt="" width="28" height="28"><b>Polacc Saturator</b><span>Multiband saturation and distortion</span></li><li style="--c:#7c5cff"><img src="assets/icons/verb.png" alt="" width="28" height="28"><b>Polacc Reverb</b><span>Twelve reverb types, from rooms to huge halls</span></li><li style="--c:#b6ff3d"><img src="assets/icons/deess.png" alt="" width="28" height="28"><b>Polacc De-Esser</b><span>Tames harsh S sounds</span></li><li style="--c:#2eff9a"><img src="assets/icons/gate.png" alt="" width="28" height="28"><b>Polacc Noise Gate</b><span>Removes noise between phrases</span></li><li style="--c:#ffd60a"><img src="assets/icons/key.png" alt="" width="28" height="28"><b>Polacc Key Finder</b><span>Finds the key and BPM of a track</span></li></ul></details>
     <details class="rv"><summary>Is it really free?</summary><p>Yes. All eight plugins are free to download and use in your music, with no account, trial or watermark.</p></details>
     <details class="rv"><summary>Which DAWs does it work in?</summary><p>They work in any Windows DAW that loads 64-bit VST3 plugins, including FL Studio, Ableton Live, Reaper, Studio One, Cubase and Bitwig. After installing, rescan your plugins and look for the Polacc ones. (Pro Tools needs AAX plugins, so it isn't supported.)</p></details>
     <details class="rv"><summary>Is there a Mac version?</summary><p>Not yet. The installer is Windows only for now.</p></details>
