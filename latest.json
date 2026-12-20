@@ -1,8 +1,8 @@
 {
-  "version": "1.74",
-  "url": "https://github.com/joyfulsimon/polacc-releases/releases/tag/v1.74",
-  "installer": "https://github.com/joyfulsimon/polacc-releases/releases/download/v1.74/Polacc.Plugins.Installer.v1.74.exe",
-  "sha256": "0f6f51c1f5ff8d4bdbf0f16db12180bfdf20564d0e30c7ea0430c0a3fe8edbab",
-  "size_mb": "5.2",
-  "notes": "Smoother setting changes across the suite, graphs that match the sound, layout fixes"
+  "version": "1.76",
+  "url": "https://github.com/joyfulsimon/polacc-releases/releases/tag/v1.76",
+  "installer": "https://github.com/joyfulsimon/polacc-releases/releases/download/v1.76/Polacc.Plugins.Installer.v1.76.exe",
+  "sha256": "dbb67412a5a8a49d43ada991b02b91b8fd4f4449d7087621a44ce5abacc19624",
+  "size_mb": "6.0",
+  "notes": "New Polacc Limiter and Polacc Delay, a 3D Reverb view, easier knobs and hover help"
 }
